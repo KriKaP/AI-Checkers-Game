@@ -1,33 +1,33 @@
 <div align="center">
 
-# ♟️ AI Checkers Game
+# AI Checkers Game
 
-**A classic 8×8 Checkers desktop game built with Python & Pygame, featuring an autonomous Minimax AI opponent and a live 30-second turn timer.**
+**A classic 8x8 Checkers desktop game built with Python & Pygame, featuring an autonomous Minimax AI opponent and a live 30-second turn timer.**
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Pygame](https://img.shields.io/badge/Pygame-2D%20GUI-00C853?style=for-the-badge&logo=python&logoColor=white)](https://www.pygame.org/)
-[![AI](https://img.shields.io/badge/AI-Minimax%20(Depth%204)-FF6F00?style=for-the-badge)](#-minimax-ai-architecture)
+[![AI](https://img.shields.io/badge/AI-Minimax%20(Depth%204)-FF6F00?style=for-the-badge)](#minimax-ai-architecture)
 [![Repo](https://img.shields.io/badge/GitHub-AI--Checkers--Game-181717?style=for-the-badge&logo=github)](https://github.com/KriKaP/AI-Checkers-Game)
 
-[Features](#-features) • [Quick Start](#-quick-start) • [How to Play](#-how-to-play) • [AI Architecture](#-minimax-ai-architecture) • [Project Structure](#-project-structure) • [Customize](#-customize-the-game)
+[Features](#features) | [Quick Start](#quick-start) | [How to Play](#how-to-play) | [AI Architecture](#minimax-ai-architecture) | [Project Structure](#project-structure) | [Customize](#customize-the-game)
 
 </div>
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Details |
 | :--- | :--- |
-| **🧠 Minimax AI Opponent** | Plays as **White** using a depth-4 recursive Minimax search (`minimax/algorithm.py`) to evaluate future board states. |
-| **⏱️ 30s Turn Timer** | Real-time countdown (`TURN_TIME_LIMIT = 30`) rendered on-screen; automatically switches turns if time expires. |
-| **👑 King Promotion & Multi-Jumps** | Reaching the opposite back row crowns a piece with `assets/crown.png`, unlocking bidirectional diagonal movement and chained captures. |
-| **🎯 Visual Move Hints** | Selecting any valid piece highlights every legal destination square with a blue indicator dot. |
-| **🎨 Warm Classic Board** | `800×800` px `8×8` board (`60 FPS`) with espresso (`(61, 43, 31)`) and bisque (`(255, 228, 196)`) squares. |
+| **Minimax AI Opponent** | Plays as **White** using a depth-4 recursive Minimax search (`minimax/algorithm.py`) to evaluate future board states. |
+| **30s Turn Timer** | Real-time countdown (`TURN_TIME_LIMIT = 30`) rendered on-screen; automatically switches turns if time expires. |
+| **King Promotion & Multi-Jumps** | Reaching the opposite back row crowns a piece with `assets/crown.png`, unlocking bidirectional diagonal movement and chained captures. |
+| **Visual Move Hints** | Selecting any valid piece highlights every legal destination square with a blue indicator dot. |
+| **Warm Classic Board** | `800x800` px `8x8` board (`60 FPS`) with espresso (`(61, 43, 31)`) and bisque (`(255, 228, 196)`) squares. |
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 > **Note:** Run the game from the **repository root** so relative asset paths like `assets/crown.png` resolve correctly.
 
@@ -52,7 +52,7 @@ python main.py
 
 ---
 
-## 🎮 How to Play
+## How to Play
 
 1. **You play as Dark Brown (`RED` in code)** at the bottom of the board and make the opening move.
 2. **Click a piece** to select it — all legal moves and jump destinations appear as **blue circles**.
@@ -61,20 +61,20 @@ python main.py
 5. **AI responds automatically** as **White** after evaluating board states with Minimax.
 
 <details>
-<summary>📖 <strong>Interactive Rules & Mechanics Reference</strong> (click to expand)</summary>
+<summary><strong>Interactive Rules & Mechanics Reference</strong> (click to expand)</summary>
 
 <br>
 
 - **Standard Pieces:** Move diagonally forward 1 square onto empty dark squares, or jump diagonally over an adjacent opponent piece to capture it.
 - **Multi-Jump Captures:** When a capture lands adjacent to another capturable opponent piece, valid chained capture destinations are automatically calculated in `Board._traverse_left` / `Board._traverse_right`.
-- **King Pieces (`👑`):** Reaching row `0` (for player) or row `7` (for AI) promotes the piece via `piece.make_king()`, rendering `assets/crown.png` on top and allowing diagonal movement & captures both forward and backward.
+- **King Pieces:** Reaching row `0` (for player) or row `7` (for AI) promotes the piece via `piece.make_king()`, rendering `assets/crown.png` on top and allowing diagonal movement & captures both forward and backward.
 - **Win Condition:** `Board.winner()` declares a winner when either side has `0` pieces remaining (`red_left <= 0` or `white_left <= 0`).
 
 </details>
 
 ---
 
-## 🧠 Minimax AI Architecture
+## Minimax AI Architecture
 
 When it is White's turn, `main.py` invokes `minimax(game.get_board(), 4, WHITE, game)` to simulate legal move trees up to **4 plies deep** and choose the board state that maximizes White's advantage while assuming optimal play from the human player.
 
@@ -97,7 +97,7 @@ flowchart TD
 ```
 
 <details>
-<summary>🔬 <strong>Explore the Heuristic & Search Details</strong> (click to expand)</summary>
+<summary><strong>Explore the Heuristic & Search Details</strong> (click to expand)</summary>
 
 <br>
 
@@ -120,18 +120,18 @@ $$\text{score} = (\text{white\_left} - \text{red\_left}) + 0.5 \times (\text{whi
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 AI-Checkers-Game/
 ├── main.py                  # Entry point, Pygame loop, 30s turn timer, input & AI trigger
 ├── __init__.py              # Package marker
 ├── assets/
-│   └── crown.png            # Crown sprite (scaled to 45×25) for king pieces
+│   └── crown.png            # Crown sprite (scaled to 45x25) for king pieces
 ├── checkers/
 │   ├── __init__.py
-│   ├── board.py             # 8×8 board state, move generation, captures, kinging, evaluation
-│   ├── constants.py         # Dimensions (800×800), RGB palette, CROWN surface
+│   ├── board.py             # 8x8 board state, move generation, captures, kinging, evaluation
+│   ├── constants.py         # Dimensions (800x800), RGB palette, CROWN surface
 │   ├── game.py              # Turn state, piece selection, move execution, valid move dots
 │   └── piece.py             # Piece geometry, rendering, king crown overlay
 └── minimax/
@@ -140,15 +140,15 @@ AI-Checkers-Game/
 ```
 
 <details>
-<summary>🗂️ <strong>Module-by-Module Breakdown</strong> (click to expand)</summary>
+<summary><strong>Module-by-Module Breakdown</strong> (click to expand)</summary>
 
 <br>
 
 | File | Key Symbols | Responsibility |
 | :--- | :--- | :--- |
 | [`main.py`](main.py) | `main()`, `get_row_col_from_mouse()`, `TURN_TIME_LIMIT`, `FPS` | Runs the 60 FPS loop, tracks the 30s countdown, handles `MOUSEBUTTONDOWN`, and triggers AI moves. |
-| [`checkers/constants.py`](checkers/constants.py) | `WIDTH`, `HEIGHT`, `ROWS`, `COLS`, `SQUARE_SIZE`, `CROWN` | Defines the `800×800` grid, colors (`RED`, `WHITE`, `BLACK`, `BLUE`, `GREY`), and loads `assets/crown.png`. |
-| [`checkers/board.py`](checkers/board.py) | `Board`, `evaluate()`, `get_valid_moves()`, `move()`, `remove()`, `winner()` | Manages the `8×8` matrix, piece counts, king counts, diagonal traversal, and captures. |
+| [`checkers/constants.py`](checkers/constants.py) | `WIDTH`, `HEIGHT`, `ROWS`, `COLS`, `SQUARE_SIZE`, `CROWN` | Defines the `800x800` grid, colors (`RED`, `WHITE`, `BLACK`, `BLUE`, `GREY`), and loads `assets/crown.png`. |
+| [`checkers/board.py`](checkers/board.py) | `Board`, `evaluate()`, `get_valid_moves()`, `move()`, `remove()`, `winner()` | Manages the `8x8` matrix, piece counts, king counts, diagonal traversal, and captures. |
 | [`checkers/game.py`](checkers/game.py) | `Game`, `select()`, `_move()`, `draw_valid_moves()`, `change_turn()`, `ai_move()` | Coordinates active selection, valid move indicators, turn switching, and AI board updates. |
 | [`checkers/piece.py`](checkers/piece.py) | `Piece`, `calc_pos()`, `make_king()`, `draw()` | Computes pixel centers and draws circular pieces with outlines and king crowns. |
 | [`minimax/algorithm.py`](minimax/algorithm.py) | `minimax()`, `simulate_move()`, `get_all_moves()` | Explores future board states using `deepcopy` and selects the optimal AI move. |
@@ -157,12 +157,12 @@ AI-Checkers-Game/
 
 ---
 
-## 🛠️ Customize the Game
+## Customize the Game
 
 Want to tweak AI difficulty, pace, or board aesthetics? Adjust these constants directly in the codebase:
 
 <details>
-<summary>⚙️ <strong>Configuration & Tuning Guide</strong> (click to expand)</summary>
+<summary><strong>Configuration & Tuning Guide</strong> (click to expand)</summary>
 
 <br>
 
@@ -177,7 +177,7 @@ Want to tweak AI difficulty, pace, or board aesthetics? Adjust these constants d
 </details>
 
 <details>
-<summary>❓ <strong>Troubleshooting</strong> (click to expand)</summary>
+<summary><strong>Troubleshooting</strong> (click to expand)</summary>
 
 <br>
 
