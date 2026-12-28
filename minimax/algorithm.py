@@ -1,8 +1,5 @@
-from copy import deepcopy 
-import pygame
-
-RED = (255,0,0)
-WHITE = ( 255 , 255 ,255)
+from copy import deepcopy
+from checkers.constants import RED, WHITE
 
 def minimax(position , depth , max_player , game):
     if depth == 0 or position.winner() != None:
