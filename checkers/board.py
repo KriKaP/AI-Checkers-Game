@@ -32,7 +32,7 @@ class Board:
         self.board[piece.row][piece.col], self.board[row][col] = self.board[row][col], self.board[piece.row][piece.col]
         piece.move(row, col)
 
-        if row == ROWS - 1 or row == 0:
+        if (row == ROWS - 1 or row == 0) and not piece.king:
             piece.make_king()
             if piece.color == WHITE:
                 self.white_kings += 1
@@ -70,8 +70,12 @@ class Board:
             if piece != EMPTY:
                 if piece.color == RED:
                     self.red_left -= 1
+                    if piece.king:
+                        self.red_kings -= 1
                 else:
                     self.white_left -= 1
+                    if piece.king:
+                        self.white_kings -= 1
 
     def winner(self):
         if self.red_left <= 0:
@@ -95,7 +99,9 @@ class Board:
 
         return moves
 
-    def _traverse_left(self, start, stop, step, color, left, skipped=[]):
+    def _traverse_left(self, start, stop, step, color, left, skipped=None):
+        if skipped is None:
+            skipped = []
         moves = {}
         last = []
         for r in range(start, stop, step):
@@ -111,8 +117,10 @@ class Board:
                     moves[(r, left)] = last
 
                 if last:
-                    moves.update(self._traverse_left(r + step, max(r - 3, 0), step, color, left - 1, skipped=last))
-                    moves.update(self._traverse_right(r + step, max(r - 3, 0), step, color, left + 1, skipped=last))
+                    next_stop = max(r - 3, -1) if step == -1 else min(r + 3, ROWS)
+                    combined = last + skipped
+                    moves.update(self._traverse_left(r + step, next_stop, step, color, left - 1, skipped=combined))
+                    moves.update(self._traverse_right(r + step, next_stop, step, color, left + 1, skipped=combined))
                 break
             elif current.color == color:
                 break
@@ -123,7 +131,9 @@ class Board:
 
         return moves
 
-    def _traverse_right(self, start, stop, step, color, right, skipped=[]):
+    def _traverse_right(self, start, stop, step, color, right, skipped=None):
+        if skipped is None:
+            skipped = []
         moves = {}
         last = []
         for r in range(start, stop, step):
@@ -139,8 +149,10 @@ class Board:
                     moves[(r, right)] = last
 
                 if last:
-                    moves.update(self._traverse_left(r + step, min(r + 3, ROWS), step, color, right - 1, skipped=last))
-                    moves.update(self._traverse_right(r + step, min(r + 3, ROWS), step, color, right + 1, skipped=last))
+                    next_stop = max(r - 3, -1) if step == -1 else min(r + 3, ROWS)
+                    combined = last + skipped
+                    moves.update(self._traverse_left(r + step, next_stop, step, color, right - 1, skipped=combined))
+                    moves.update(self._traverse_right(r + step, next_stop, step, color, right + 1, skipped=combined))
                 break
             elif current.color == color:
                 break
