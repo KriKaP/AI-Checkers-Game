@@ -84,6 +84,12 @@ class Board:
             return RED
         return None
 
+    def has_valid_moves(self, color):
+        for piece in self.get_all_pieces(color):
+            if self.get_valid_moves(piece):
+                return True
+        return False
+
     def get_valid_moves(self, piece):
         moves = {}
         left = piece.col - 1
