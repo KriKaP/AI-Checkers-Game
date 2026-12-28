@@ -1,7 +1,7 @@
 # game.py
 
 import pygame
-from .constants import RED, WHITE, BLUE, SQUARE_SIZE, EMPTY  # Import EMPTY from constants
+from .constants import RED, WHITE, BLUE, SQUARE_SIZE, EMPTY, ROWS, COLS  # Import EMPTY from constants
 from checkers.board import Board
 
 class Game:
@@ -22,7 +22,12 @@ class Game:
 
     def winner(self):
         if self.board is not None:
-            return self.board.winner()
+            piece_winner = self.board.winner()
+            if piece_winner is not None:
+                return piece_winner
+            if not self.board.has_valid_moves(self.turn):
+                return WHITE if self.turn == RED else RED
+            return None
         else:
             print("Warning: Board is not initialized")
             return None
@@ -31,11 +36,16 @@ class Game:
         self._init()
 
     def select(self, row, col):
+        if not (0 <= row < ROWS and 0 <= col < COLS):
+            return False
+
         if self.selected:
             result = self._move(row, col)
             if not result:
                 self.selected = None
-                self.select(row, col)
+                self.valid_moves = {}
+                return self.select(row, col)
+            return True
 
         piece = self.board.get_piece(row, col)
         if piece != EMPTY and piece.color == self.turn:  # Using EMPTY here
@@ -43,6 +53,7 @@ class Game:
             self.valid_moves = self.board.get_valid_moves(piece)
             return True
 
+        self.valid_moves = {}
         return False
 
     def _move(self, row, col):
