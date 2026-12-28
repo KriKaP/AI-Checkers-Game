@@ -19,7 +19,7 @@
 
 | Feature | Details |
 | :--- | :--- |
-| **Minimax AI Opponent** | Plays as **White** using a depth-4 recursive Minimax search (`minimax/algorithm.py`) to evaluate future board states. |
+| **Minimax AI Opponent** | Plays as **White** using a depth-4 recursive Minimax search with alpha-beta pruning (`minimax/algorithm.py`) to evaluate future board states. |
 | **30s Turn Timer** | Real-time countdown (`TURN_TIME_LIMIT = 30`) rendered on-screen; automatically switches turns if time expires. |
 | **King Promotion & Multi-Jumps** | Reaching the opposite back row crowns a piece with `assets/crown.png`, unlocking bidirectional diagonal movement and chained captures. |
 | **Visual Move Hints** | Selecting any valid piece highlights every legal destination square with a blue indicator dot. |
@@ -28,8 +28,6 @@
 ---
 
 ## Quick Start
-
-> **Note:** Run the game from the **repository root** so relative asset paths like `assets/crown.png` resolve correctly.
 
 ### 1. Clone the repository
 
@@ -41,13 +39,19 @@ cd AI-Checkers-Game
 ### 2. Install dependency
 
 ```bash
-pip install pygame
+pip install -r requirements.txt
 ```
 
 ### 3. Launch the game
 
 ```bash
 python main.py
+```
+
+### 4. Run unit tests
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ---
@@ -59,6 +63,7 @@ python main.py
 3. **Click a blue circle** to move or capture opponent pieces (including multi-jump captures).
 4. **Watch the clock** in the top-left corner (`Time: 30`). You have **30 seconds** per turn before the turn automatically passes.
 5. **AI responds automatically** as **White** after evaluating board states with Minimax.
+6. **Press `R` at any time** (including on the game-over banner) to restart the match.
 
 <details>
 <summary><strong>Interactive Rules & Mechanics Reference</strong> (click to expand)</summary>
@@ -68,7 +73,7 @@ python main.py
 - **Standard Pieces:** Move diagonally forward 1 square onto empty dark squares, or jump diagonally over an adjacent opponent piece to capture it.
 - **Multi-Jump Captures:** When a capture lands adjacent to another capturable opponent piece, valid chained capture destinations are automatically calculated in `Board._traverse_left` / `Board._traverse_right`.
 - **King Pieces:** Reaching row `0` (for player) or row `7` (for AI) promotes the piece via `piece.make_king()`, rendering `assets/crown.png` on top and allowing diagonal movement & captures both forward and backward.
-- **Win Condition:** `Board.winner()` declares a winner when either side has `0` pieces remaining (`red_left <= 0` or `white_left <= 0`).
+- **Win Condition:** `Board.winner()` declares a winner when either side has `0` pieces remaining (`red_left <= 0` or `white_left <= 0`), and `Game.winner()` also detects when the active player has no legal moves left.
 
 </details>
 
