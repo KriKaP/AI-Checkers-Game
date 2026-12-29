@@ -1,12 +1,18 @@
-
 # piece.py
 
 import pygame
-from .constants import SQUARE_SIZE, RED, WHITE, CROWN
+from .constants import (
+    SQUARE_SIZE,
+    WHITE,
+    CROWN,
+    PIECE_OUTLINE_LIGHT,
+    PIECE_OUTLINE_DARK,
+)
+
 
 class Piece:
     PADDING = 15
-    OUTLINE = 2
+    OUTLINE = 3
 
     def __init__(self, row, col, color):
         self.row = row
@@ -26,7 +32,8 @@ class Piece:
 
     def draw(self, win):
         radius = SQUARE_SIZE // 2 - self.PADDING
-        pygame.draw.circle(win, RED, (self.x, self.y), radius + self.OUTLINE)
+        outline_color = PIECE_OUTLINE_DARK if self.color == WHITE else PIECE_OUTLINE_LIGHT
+        pygame.draw.circle(win, outline_color, (self.x, self.y), radius + self.OUTLINE)
         pygame.draw.circle(win, self.color, (self.x, self.y), radius)
         if self.king:
             win.blit(CROWN, (self.x - CROWN.get_width() // 2, self.y - CROWN.get_height() // 2))
@@ -37,4 +44,4 @@ class Piece:
         self.calc_pos()
 
     def __repr__(self):
-        return str(self.color)
+        return f"Piece({self.row}, {self.col}, {self.color}, king={self.king})"
